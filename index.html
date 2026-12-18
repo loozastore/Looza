@@ -31,25 +31,49 @@
       color: var(--text-main);
       line-height: 1.6;
       padding-bottom: 80px;
+      overflow-x: hidden;
     }
 
-    /* الشريط العلوي الأسود */
+    /* الشريط العلوي المتحرك (Marquee) */
     .top-bar {
       background-color: #000000;
       color: #FFFFFF;
-      font-size: 12px;
+      font-size: 13px;
       height: 36px;
-      padding: 0 16px;
+      overflow: hidden;
       display: flex;
-      justify-content: space-between;
       align-items: center;
       border-bottom: 1px solid rgba(255,255,255,0.08);
+      position: relative;
     }
 
-    .top-bar span {
-      display: inline-flex;
+    .marquee-track {
+      display: flex;
+      white-space: nowrap;
+      will-change: transform;
+      animation: marquee 20s linear infinite;
+    }
+
+    .marquee-track:hover {
+      animation-play-state: paused;
+    }
+
+    .marquee-content {
+      display: flex;
       align-items: center;
-      gap: 6px;
+      gap: 32px;
+      padding-left: 32px;
+    }
+
+    .marquee-content a {
+      color: var(--gold-light);
+      text-decoration: none;
+      font-weight: 700;
+    }
+
+    @keyframes marquee {
+      0% { transform: translateX(0%); }
+      100% { transform: translateX(50%); }
     }
 
     /* الهيدر الأبيض البسيط */
@@ -184,6 +208,77 @@
       font-weight: 700;
     }
 
+    /* زرار الرجوع لأقسام الإكسسوارات */
+    .back-subcat-wrap {
+      padding: 0 14px 14px;
+      max-width: 900px;
+      margin: 0 auto;
+      display: none;
+    }
+
+    .back-subcat-btn {
+      background: var(--card-bg);
+      color: var(--gold-light);
+      border: 1px solid var(--border-subtle);
+      padding: 7px 14px;
+      border-radius: 20px;
+      font-family: 'Tajawal', sans-serif;
+      font-size: 13px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    /* شبكة الأقسام الداخلية للإكسسوارات (2 في كل صف) */
+    .subcategories-grid {
+      display: none;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 14px;
+      padding: 0 14px;
+      max-width: 900px;
+      margin: 0 auto;
+    }
+
+    .subcat-card {
+      position: relative;
+      border-radius: 16px;
+      overflow: hidden;
+      aspect-ratio: 1 / 1.05;
+      background-color: #1c1c20;
+      border: 1px solid var(--border-subtle);
+      cursor: pointer;
+    }
+
+    .subcat-card img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      transition: transform 0.3s ease;
+    }
+
+    .subcat-card:active img {
+      transform: scale(1.04);
+    }
+
+    .subcat-pill {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      background: rgba(24, 24, 26, 0.82);
+      color: #FFFFFF;
+      font-family: 'Cairo', sans-serif;
+      font-size: 16px;
+      font-weight: 700;
+      padding: 6px 20px;
+      border-radius: 30px;
+      white-space: nowrap;
+      backdrop-filter: blur(4px);
+      border: 1px solid rgba(255,255,255,0.12);
+    }
+
     /* شبكة المنتجات */
     .products-grid {
       display: grid;
@@ -250,6 +345,14 @@
     .add-btn:active {
       background-color: var(--gold);
       color: #0B0B0C;
+    }
+
+    .empty-msg {
+      grid-column: 1 / -1;
+      text-align: center;
+      color: var(--text-muted);
+      padding: 36px 12px;
+      font-size: 15px;
     }
 
     /* زر الواتساب الدائري الصغير على الشمال */
@@ -359,6 +462,11 @@
       gap: 6px;
     }
 
+    .free-ship-note {
+      font-size: 13px;
+      color: #4ade80;
+    }
+
     .cart-total {
       font-family: 'Cairo', sans-serif;
       font-size: 18px;
@@ -409,10 +517,20 @@
 </head>
 <body>
 
-  <!-- الشريط العلوي -->
+  <!-- الشريط العلوي المتحرك -->
   <div class="top-bar">
-    <span>🚚 شحن 70 ج داخل الجيزة فقط</span>
-    <span>🔄 استبدال خلال 14 يوم</span>
+    <div class="marquee-track">
+      <div class="marquee-content">
+        <span>🚚 شحن 70 ج داخل الجيزة</span>
+        <span>✨ شحن مجاني على الطلبات فوق 999 ج.م</span>
+        <a href="https://wa.me/201068237074" target="_blank">📲 للطلب واتساب: 01068237074</a>
+      </div>
+      <div class="marquee-content">
+        <span>🚚 شحن 70 ج داخل الجيزة</span>
+        <span>✨ شحن مجاني على الطلبات فوق 999 ج.م</span>
+        <a href="https://wa.me/201068237074" target="_blank">📲 للطلب واتساب: 01068237074</a>
+      </div>
+    </div>
   </div>
 
   <!-- الهيدر -->
@@ -434,8 +552,8 @@
     <img src="hero.jpg" alt="L🍒za store - كل اللي تحتاجه أي بنت" />
   </section>
 
-  <!-- قسم الأكثر طلباً / المنتجات -->
-  <h2 class="section-title" id="products-section">الأكثر طلباً</h2>
+  <!-- قسم الأقسام والمنتجات -->
+  <h2 class="section-title" id="products-section">تصفحي الأقسام</h2>
 
   <div class="categories">
     <button class="cat-btn active" onclick="filterProducts('All', this)">الكل</button>
@@ -443,8 +561,43 @@
     <button class="cat-btn" onclick="filterProducts('Accessories', this)">إكسسوارات</button>
     <button class="cat-btn" onclick="filterProducts('Makeup & Care', this)">ميكب وعناية</button>
     <button class="cat-btn" onclick="filterProducts('Pajamas', this)">بيجامات</button>
+    <button class="cat-btn" onclick="filterProducts('Lingerie', this)">لانجري</button>
   </div>
 
+  <!-- زرار رجوع لأقسام الإكسسوارات -->
+  <div class="back-subcat-wrap" id="back-subcat-wrap">
+    <button class="back-subcat-btn" onclick="showAccessorySubcats()">→ رجوع لأقسام الإكسسوارات</button>
+  </div>
+
+  <!-- كروت الأقسام الداخلية للإكسسوارات -->
+  <div class="subcategories-grid" id="subcategories-grid">
+    <div class="subcat-card" onclick="openSubcategory('سلاسل')">
+      <img src="sub-necklaces.jpg" alt="سلاسل" onerror="this.src='hero.jpg'" />
+      <div class="subcat-pill">سلاسل</div>
+    </div>
+    <div class="subcat-card" onclick="openSubcategory('حلقان')">
+      <img src="sub-earrings.jpg" alt="حلقان" onerror="this.src='hero.jpg'" />
+      <div class="subcat-pill">حلقان</div>
+    </div>
+    <div class="subcat-card" onclick="openSubcategory('انسيالات')">
+      <img src="sub-bracelets.jpg" alt="انسيالات" onerror="this.src='hero.jpg'" />
+      <div class="subcat-pill">انسيالات</div>
+    </div>
+    <div class="subcat-card" onclick="openSubcategory('خواتم')">
+      <img src="sub-rings.jpg" alt="خواتم" onerror="this.src='hero.jpg'" />
+      <div class="subcat-pill">خواتم</div>
+    </div>
+    <div class="subcat-card" onclick="openSubcategory('غوايش')">
+      <img src="sub-bangles.jpg" alt="غوايش" onerror="this.src='hero.jpg'" />
+      <div class="subcat-pill">غوايش</div>
+    </div>
+    <div class="subcat-card" onclick="openSubcategory('اساور')">
+      <img src="sub-cuffs.jpg" alt="اساور" onerror="this.src='hero.jpg'" />
+      <div class="subcat-pill">اساور</div>
+    </div>
+  </div>
+
+  <!-- شبكة المنتجات -->
   <div class="products-grid" id="products-grid"></div>
 
   <!-- زر الواتساب الدائري -->
@@ -464,7 +617,8 @@
       <div class="cart-items" id="cart-items"></div>
       <div class="cart-summary">
         <div>المجموع الفرعي: <span id="subtotal">0</span> ج</div>
-        <div>الشحن (الجيزة فقط): <span>70</span> ج</div>
+        <div>الشحن (داخل الجيزة): <span id="shipping-display">70 ج</span></div>
+        <div class="free-ship-note" id="free-ship-note"></div>
         <div class="cart-total">الإجمالي: <span id="total">0</span> ج</div>
       </div>
       <button class="checkout-btn" onclick="sendOrderWhatsApp()">تأكيد الطلب عبر واتساب</button>
@@ -483,8 +637,9 @@
   <script>
     const WHATSAPP_NUMBER = "201068237074";
     const SHIPPING_COST = 70;
+    const FREE_SHIPPING_THRESHOLD = 999;
 
-    // قائمة المنتجات - ابعتيلي صور وأسعار منتجاتك عشان أضيفهالك هنا
+    // قائمة المنتجات - تقدري تضيفي منتجاتك هنا أو تبعتيلي الصور والأسعار أضيفهالك
     const products = [
       {
         id: 1,
@@ -502,28 +657,35 @@
       },
       {
         id: 3,
-        name: "بوكس خواتم أسود مضيء",
-        price: 180,
-        category: "Gift Boxes",
+        name: "حلق ستانلس ستيل أنيق",
+        price: 40,
+        category: "Accessories",
+        subCategory: "حلقان",
         image: "3.jpg"
       },
       {
         id: 4,
-        name: "بوكس قبة الوردة البيضاء",
-        price: 280,
-        category: "Gift Boxes",
+        name: "سلسلة شوكر 4 أدوار",
+        price: 110,
+        category: "Accessories",
+        subCategory: "سلاسل",
         image: "4.jpg"
       }
     ];
 
     let cart = [];
 
-    function renderProducts(category = "All") {
+    function renderProductsList(list) {
       const grid = document.getElementById("products-grid");
       grid.innerHTML = "";
-      const filtered = category === "All" ? products : products.filter(p => p.category === category);
+      grid.style.display = "grid";
 
-      filtered.forEach(product => {
+      if (list.length === 0) {
+        grid.innerHTML = "<div class='empty-msg'>قريباً سيتم إضافة منتجات في هذا القسم ✨</div>";
+        return;
+      }
+
+      list.forEach(product => {
         const card = document.createElement("div");
         card.className = "product-card";
         card.innerHTML = `
@@ -540,10 +702,31 @@
       });
     }
 
+    function showAccessorySubcats() {
+      document.getElementById("subcategories-grid").style.display = "grid";
+      document.getElementById("products-grid").style.display = "none";
+      document.getElementById("back-subcat-wrap").style.display = "none";
+    }
+
+    function openSubcategory(subCatName) {
+      document.getElementById("subcategories-grid").style.display = "none";
+      document.getElementById("back-subcat-wrap").style.display = "block";
+      const filtered = products.filter(p => p.category === "Accessories" && p.subCategory === subCatName);
+      renderProductsList(filtered);
+    }
+
     function filterProducts(category, btn) {
       document.querySelectorAll(".cat-btn").forEach(b => b.classList.remove("active"));
       btn.classList.add("active");
-      renderProducts(category);
+
+      if (category === "Accessories") {
+        showAccessorySubcats();
+      } else {
+        document.getElementById("subcategories-grid").style.display = "none";
+        document.getElementById("back-subcat-wrap").style.display = "none";
+        const filtered = category === "All" ? products : products.filter(p => p.category === category);
+        renderProductsList(filtered);
+      }
     }
 
     function addToCart(id) {
@@ -558,52 +741,4 @@
     }
 
     function updateCartUI() {
-      document.getElementById("cart-count").innerText = cart.length;
-      const itemsContainer = document.getElementById("cart-items");
-      itemsContainer.innerHTML = "";
-      let subtotal = 0;
-
-      if (cart.length === 0) {
-        itemsContainer.innerHTML = "<div style='text-align:center; color:#888;'>السلة فاضية حالياً</div>";
-      } else {
-        cart.forEach((item, index) => {
-          subtotal += item.price;
-          itemsContainer.innerHTML += `
-            <div class="cart-item">
-              <span>${item.name} - <strong>${item.price} ج</strong></span>
-              <button class="remove-item" onclick="removeFromCart(${index})">🗑️</button>
-            </div>
-          `;
-        });
-      }
-
-      document.getElementById("subtotal").innerText = subtotal;
-      document.getElementById("total").innerText = subtotal > 0 ? subtotal + SHIPPING_COST : 0;
-    }
-
-    function openCart() {
-      updateCartUI();
-      document.getElementById("cart-modal").classList.add("open");
-    }
-
-    function closeCart() {
-      document.getElementById("cart-modal").classList.remove("open");
-    }
-
-    function sendOrderWhatsApp() {
-      if (cart.length === 0) return;
-      let message = "مرحباً L🍒za store، حابة أطلب المنتجات دي:%0A%0A";
-      let subtotal = 0;
-      cart.forEach(item => {
-        message += `• ${item.name} (${item.price} ج)%0A`;
-        subtotal += item.price;
-      });
-      const total = subtotal + SHIPPING_COST;
-      message += `%0Aالمجموع الفرعي: ${subtotal} ج%0Aالشحن (الجيزة فقط): ${SHIPPING_COST} ج%0A*الإجمالي: ${total} ج*`;
-      window.open(`https://wa.me/${WHATSAPP_NUMBER}?text=${message}`, "_blank");
-    }
-
-    renderProducts();
-  </script>
-</body>
-</html>
+      document.g
