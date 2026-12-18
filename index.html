@@ -3,20 +3,20 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>L🍒za store | هدايا وإكسسوارات</title>
+  <title>L🍒za Store | هدايا وإكسسوارات</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@600;700;800&family=Tajawal:wght@400;500;700&display=swap" rel="stylesheet" />
   <style>
     :root {
-      --bg-dark: #0B0B0C;
-      --card-bg: #141416;
-      --gold: #C8B282;
-      --gold-light: #F2EAD8;
-      --crimson: #8B0D1A;
-      --text-main: #F5F5F5;
-      --text-muted: #A0A0A5;
-      --border-subtle: rgba(200, 178, 130, 0.2);
+      --primary: #B82E2D;       /* أحمر كريزي من اللوجو */
+      --secondary: #F05858;     /* كورال من اللوجو */
+      --accent-pink: #F7B4B4;   /* بينك ناعم من اللوجو */
+      --bg-light: #FFF8F8;      /* خلفية فاتحة هادية */
+      --card-bg: #FFFFFF;
+      --text-dark: #2B1B1B;
+      --text-muted: #7A6363;
+      --border-soft: rgba(184, 46, 45, 0.14);
     }
 
     * {
@@ -27,23 +27,22 @@
 
     body {
       font-family: 'Tajawal', sans-serif;
-      background-color: var(--bg-dark);
-      color: var(--text-main);
+      background-color: var(--bg-light);
+      color: var(--text-dark);
       line-height: 1.6;
-      padding-bottom: 80px;
+      padding-bottom: 90px;
       overflow-x: hidden;
     }
 
     /* الشريط العلوي المتحرك (Marquee) */
     .top-bar {
-      background-color: #000000;
+      background-color: var(--primary);
       color: #FFFFFF;
       font-size: 13px;
       height: 36px;
       overflow: hidden;
       display: flex;
       align-items: center;
-      border-bottom: 1px solid rgba(255,255,255,0.08);
       position: relative;
     }
 
@@ -66,7 +65,7 @@
     }
 
     .marquee-content a {
-      color: var(--gold-light);
+      color: #FFFFFF;
       text-decoration: none;
       font-weight: 700;
     }
@@ -76,54 +75,47 @@
       100% { transform: translateX(50%); }
     }
 
-    /* الهيدر الأبيض البسيط */
+    /* الهيدر */
     header {
       background-color: #FFFFFF;
-      color: #0B0B0C;
-      height: 58px;
-      padding: 0 18px;
+      height: 60px;
+      padding: 0 16px;
       display: flex;
       justify-content: space-between;
       align-items: center;
       position: sticky;
       top: 0;
       z-index: 100;
-      box-shadow: 0 2px 10px rgba(0,0,0,0.15);
+      border-bottom: 1px solid var(--border-soft);
     }
 
     .logo {
       font-family: 'Cairo', sans-serif;
       font-size: 22px;
       font-weight: 800;
-      color: #0B0B0C;
-      letter-spacing: 0.3px;
+      color: var(--primary);
       text-decoration: none;
       direction: ltr;
-    }
-
-    .header-actions {
-      display: flex;
-      align-items: center;
-      gap: 14px;
     }
 
     .icon-btn {
       background: none;
       border: none;
       cursor: pointer;
-      color: #0B0B0C;
+      color: var(--text-dark);
       font-size: 22px;
       position: relative;
       display: flex;
       align-items: center;
       justify-content: center;
+      padding: 4px;
     }
 
     .cart-badge {
       position: absolute;
-      top: -6px;
-      right: -8px;
-      background-color: var(--crimson);
+      top: -4px;
+      right: -6px;
+      background-color: var(--secondary);
       color: #FFFFFF;
       font-size: 11px;
       font-weight: 700;
@@ -135,13 +127,12 @@
       justify-content: center;
     }
 
-    /* صورة الواجهة الرئيسية بطول شاشة الموبايل */
+    /* صورة الواجهة الرئيسية (Hero) */
     .hero-section {
       width: 100%;
-      height: calc(100svh - 94px);
-      min-height: 520px;
-      position: relative;
-      background-color: #000000;
+      height: calc(100svh - 96px);
+      min-height: 480px;
+      background-color: #FFEFEF;
       cursor: pointer;
       overflow: hidden;
     }
@@ -149,29 +140,29 @@
     .hero-section img {
       width: 100%;
       height: 100%;
-      display: block;
       object-fit: cover;
       object-position: center;
+      display: block;
     }
 
-    /* العناوين الرئيسية */
+    /* العنوان الرئيسي للأقسام */
     .section-title {
       font-family: 'Cairo', sans-serif;
       font-size: 22px;
       font-weight: 700;
       text-align: center;
-      color: var(--gold-light);
+      color: var(--primary);
       margin: 28px 0 16px;
-      position: relative;
     }
 
     .section-title::after {
       content: "";
       display: block;
-      width: 50px;
-      height: 2px;
-      background-color: var(--gold);
-      margin: 8px auto 0;
+      width: 48px;
+      height: 3px;
+      background-color: var(--secondary);
+      border-radius: 2px;
+      margin: 6px auto 0;
     }
 
     /* شريط الأقسام */
@@ -188,9 +179,9 @@
     }
 
     .cat-btn {
-      background-color: var(--card-bg);
-      color: var(--gold-light);
-      border: 1px solid var(--border-subtle);
+      background-color: #FFFFFF;
+      color: var(--text-dark);
+      border: 1px solid var(--border-soft);
       padding: 8px 18px;
       border-radius: 25px;
       font-family: 'Tajawal', sans-serif;
@@ -202,13 +193,13 @@
     }
 
     .cat-btn.active {
-      background-color: var(--gold);
-      color: #0B0B0C;
-      border-color: var(--gold);
+      background-color: var(--primary);
+      color: #FFFFFF;
+      border-color: var(--primary);
       font-weight: 700;
     }
 
-    /* زرار الرجوع لأقسام الإكسسوارات */
+    /* زرار رجوع لأقسام الإكسسوارات */
     .back-subcat-wrap {
       padding: 0 14px 14px;
       max-width: 900px;
@@ -217,13 +208,14 @@
     }
 
     .back-subcat-btn {
-      background: var(--card-bg);
-      color: var(--gold-light);
-      border: 1px solid var(--border-subtle);
+      background: #FFFFFF;
+      color: var(--primary);
+      border: 1px solid var(--border-soft);
       padding: 7px 14px;
       border-radius: 20px;
       font-family: 'Tajawal', sans-serif;
       font-size: 13px;
+      font-weight: 700;
       cursor: pointer;
       display: inline-flex;
       align-items: center;
@@ -245,9 +237,10 @@
       border-radius: 16px;
       overflow: hidden;
       aspect-ratio: 1 / 1.05;
-      background-color: #1c1c20;
-      border: 1px solid var(--border-subtle);
+      background-color: #FFEFEF;
+      border: 1px solid var(--border-soft);
       cursor: pointer;
+      box-shadow: 0 4px 12px rgba(184, 46, 45, 0.06);
     }
 
     .subcat-card img {
@@ -255,11 +248,6 @@
       height: 100%;
       object-fit: cover;
       display: block;
-      transition: transform 0.3s ease;
-    }
-
-    .subcat-card:active img {
-      transform: scale(1.04);
     }
 
     .subcat-pill {
@@ -267,16 +255,15 @@
       top: 50%;
       left: 50%;
       transform: translate(-50%, -50%);
-      background: rgba(24, 24, 26, 0.82);
+      background: rgba(43, 27, 27, 0.82);
       color: #FFFFFF;
       font-family: 'Cairo', sans-serif;
       font-size: 16px;
       font-weight: 700;
-      padding: 6px 20px;
+      padding: 6px 22px;
       border-radius: 30px;
       white-space: nowrap;
       backdrop-filter: blur(4px);
-      border: 1px solid rgba(255,255,255,0.12);
     }
 
     /* شبكة المنتجات */
@@ -291,18 +278,19 @@
 
     .product-card {
       background-color: var(--card-bg);
-      border: 1px solid var(--border-subtle);
-      border-radius: 12px;
+      border: 1px solid var(--border-soft);
+      border-radius: 14px;
       overflow: hidden;
       display: flex;
       flex-direction: column;
+      box-shadow: 0 4px 12px rgba(184, 46, 45, 0.05);
     }
 
     .product-img {
       width: 100%;
       aspect-ratio: 1 / 1;
       object-fit: cover;
-      background-color: #1c1c20;
+      background-color: #FFEFEF;
     }
 
     .product-info {
@@ -317,34 +305,33 @@
       font-family: 'Cairo', sans-serif;
       font-size: 14px;
       font-weight: 700;
-      color: #FFFFFF;
-      margin-bottom: 6px;
+      color: var(--text-dark);
+      margin-bottom: 4px;
     }
 
     .product-price {
       font-size: 15px;
       font-weight: 700;
-      color: var(--gold);
+      color: var(--primary);
       margin-bottom: 10px;
     }
 
     .add-btn {
       width: 100%;
-      background-color: transparent;
-      color: var(--gold-light);
-      border: 1px solid var(--gold);
-      padding: 8px;
+      background-color: var(--primary);
+      color: #FFFFFF;
+      border: none;
+      padding: 9px;
       border-radius: 8px;
       font-family: 'Tajawal', sans-serif;
       font-size: 13px;
       font-weight: 700;
       cursor: pointer;
-      transition: all 0.2s;
+      transition: background 0.2s;
     }
 
     .add-btn:active {
-      background-color: var(--gold);
-      color: #0B0B0C;
+      background-color: var(--secondary);
     }
 
     .empty-msg {
@@ -355,134 +342,317 @@
       font-size: 15px;
     }
 
-    /* زر الواتساب الدائري الصغير على الشمال */
+    /* زر "تواصل معنا" العائم (واتساب) */
     .whatsapp-float {
       position: fixed;
       bottom: 20px;
-      left: 20px;
-      width: 54px;
-      height: 54px;
-      background-color: #25D366;
+      left: 16px;
+      background-color: var(--primary);
       color: #FFFFFF;
-      border-radius: 50%;
+      border-radius: 30px;
+      padding: 10px 18px;
       display: flex;
       align-items: center;
-      justify-content: center;
-      box-shadow: 0 4px 14px rgba(37, 211, 102, 0.4);
+      gap: 8px;
+      box-shadow: 0 6px 18px rgba(184, 46, 45, 0.35);
       z-index: 200;
       text-decoration: none;
+      font-family: 'Cairo', sans-serif;
+      font-size: 14px;
+      font-weight: 700;
     }
 
     .whatsapp-float svg {
-      width: 30px;
-      height: 30px;
+      width: 22px;
+      height: 22px;
       fill: #FFFFFF;
     }
 
-    /* نافذة السلة */
-    .cart-modal {
+    /* خلفية الـ Drawers */
+    .drawer-overlay {
       display: none;
       position: fixed;
       inset: 0;
-      background: rgba(0,0,0,0.8);
+      background: rgba(43, 27, 27, 0.45);
       z-index: 300;
-      justify-content: flex-end;
-      align-items: flex-end;
     }
 
-    .cart-modal.open {
-      display: flex;
+    .drawer-overlay.open {
+      display: block;
     }
 
-    .cart-content {
-      background-color: var(--card-bg);
-      width: 100%;
-      max-height: 85vh;
-      border-radius: 20px 20px 0 0;
-      padding: 20px;
-      border-top: 2px solid var(--gold);
+    /* القائمة الجانبية (Menu Drawer) */
+    .menu-drawer {
+      position: fixed;
+      top: 0;
+      right: -320px;
+      width: 82%;
+      max-width: 310px;
+      height: 100vh;
+      background: #FFFFFF;
+      z-index: 350;
+      transition: right 0.25s ease;
       display: flex;
       flex-direction: column;
-      gap: 14px;
+      box-shadow: -4px 0 20px rgba(0,0,0,0.12);
+    }
+
+    .menu-drawer.open {
+      right: 0;
+    }
+
+    .menu-search {
+      padding: 14px;
+      border-bottom: 1px solid var(--border-soft);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .menu-search input {
+      width: 100%;
+      border: none;
+      outline: none;
+      font-family: 'Tajawal', sans-serif;
+      font-size: 14px;
+      color: var(--text-dark);
+    }
+
+    .menu-tabs {
+      display: flex;
+      border-bottom: 1px solid var(--border-soft);
+    }
+
+    .menu-tab {
+      flex: 1;
+      padding: 12px;
+      text-align: center;
+      background: #FFFFFF;
+      border: none;
+      font-family: 'Cairo', sans-serif;
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--text-muted);
+      cursor: pointer;
+    }
+
+    .menu-tab.active {
+      background: #FFF2F2;
+      color: var(--primary);
+      border-bottom: 2px solid var(--primary);
+    }
+
+    .menu-list {
+      overflow-y: auto;
+      flex: 1;
+    }
+
+    .menu-item {
+      display: block;
+      width: 100%;
+      text-align: right;
+      background: none;
+      border: none;
+      border-bottom: 1px solid #F6EAEA;
+      padding: 14px 18px;
+      font-family: 'Tajawal', sans-serif;
+      font-size: 15px;
+      color: var(--text-dark);
+      cursor: pointer;
+      text-decoration: none;
+    }
+
+    .menu-item:active {
+      background: #FFF2F2;
+    }
+
+    /* سلة التسوق الجانبية (Cart Drawer) */
+    .cart-drawer {
+      position: fixed;
+      top: 0;
+      left: -100%;
+      width: 88%;
+      max-width: 360px;
+      height: 100vh;
+      background: #FFFFFF;
+      z-index: 350;
+      transition: left 0.25s ease;
+      display: flex;
+      flex-direction: column;
+      box-shadow: 4px 0 20px rgba(0,0,0,0.12);
+    }
+
+    .cart-drawer.open {
+      left: 0;
     }
 
     .cart-header {
+      padding: 16px 18px;
+      border-bottom: 1px solid var(--border-soft);
       display: flex;
       justify-content: space-between;
       align-items: center;
-      border-bottom: 1px solid var(--border-subtle);
-      padding-bottom: 10px;
     }
 
     .cart-header h3 {
       font-family: 'Cairo', sans-serif;
-      color: var(--gold-light);
+      font-size: 18px;
+      color: var(--text-dark);
     }
 
-    .close-cart {
+    .close-btn {
       background: none;
       border: none;
-      color: #FFFFFF;
-      font-size: 24px;
+      font-size: 26px;
+      color: var(--text-dark);
+      cursor: pointer;
+    }
+
+    /* شريط التقدم للشحن المجاني جوه السلة */
+    .shipping-progress-box {
+      margin: 14px;
+      padding: 12px;
+      border: 1px solid var(--border-soft);
+      border-radius: 12px;
+      background: #FFF8F8;
+      text-align: center;
+    }
+
+    .shipping-progress-text {
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--text-dark);
+      margin-bottom: 8px;
+    }
+
+    .progress-bar-bg {
+      width: 100%;
+      height: 8px;
+      background: #F3DFDF;
+      border-radius: 10px;
+      overflow: hidden;
+    }
+
+    .progress-bar-fill {
+      height: 100%;
+      width: 0%;
+      background: var(--secondary);
+      border-radius: 10px;
+      transition: width 0.3s ease;
+    }
+
+    /* اقتراح منتج سريع جوه السلة (Upsell) */
+    .upsell-card {
+      margin: 0 14px 12px;
+      padding: 10px;
+      border: 1px solid var(--border-soft);
+      border-radius: 12px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      background: #FFFFFF;
+    }
+
+    .upsell-card img {
+      width: 58px;
+      height: 58px;
+      border-radius: 8px;
+      object-fit: cover;
+    }
+
+    .upsell-info {
+      flex: 1;
+      font-size: 13px;
+    }
+
+    .upsell-info strong {
+      display: block;
+      font-family: 'Cairo', sans-serif;
+    }
+
+    .upsell-add-btn {
+      background: #FFFFFF;
+      border: 1px solid var(--primary);
+      color: var(--primary);
+      padding: 5px 10px;
+      border-radius: 6px;
+      font-size: 12px;
+      font-weight: 700;
       cursor: pointer;
     }
 
     .cart-items {
+      flex: 1;
       overflow-y: auto;
-      max-height: 40vh;
-      display: flex;
-      flex-direction: column;
-      gap: 10px;
+      padding: 0 14px;
+    }
+
+    .empty-cart-box {
+      text-align: center;
+      padding: 40px 10px;
+      color: var(--text-muted);
+    }
+
+    .empty-cart-box svg {
+      width: 68px;
+      height: 68px;
+      fill: #3D2B2B;
+      margin-bottom: 10px;
     }
 
     .cart-item {
       display: flex;
       justify-content: space-between;
       align-items: center;
-      background: #1d1d21;
       padding: 10px;
-      border-radius: 8px;
+      margin-bottom: 8px;
+      background: #FFF8F8;
+      border-radius: 10px;
       font-size: 14px;
     }
 
     .remove-item {
-      color: #ff6b6b;
       background: none;
       border: none;
+      color: var(--secondary);
       font-size: 16px;
       cursor: pointer;
     }
 
-    .cart-summary {
-      border-top: 1px solid var(--border-subtle);
-      padding-top: 12px;
-      font-size: 15px;
-      display: flex;
-      flex-direction: column;
-      gap: 6px;
+    .cart-footer {
+      padding: 16px;
+      border-top: 1px solid var(--border-soft);
+      background: #FFFFFF;
     }
 
-    .free-ship-note {
-      font-size: 13px;
-      color: #4ade80;
+    .cart-summary {
+      font-size: 14px;
+      margin-bottom: 12px;
+    }
+
+    .cart-summary div {
+      display: flex;
+      justify-content: space-between;
+      margin-bottom: 4px;
     }
 
     .cart-total {
       font-family: 'Cairo', sans-serif;
-      font-size: 18px;
+      font-size: 17px;
       font-weight: 700;
-      color: var(--gold);
+      color: var(--primary);
+      margin-top: 6px;
     }
 
     .checkout-btn {
       width: 100%;
-      background-color: #25D366;
+      background-color: var(--primary);
       color: #FFFFFF;
       border: none;
-      padding: 14px;
+      padding: 13px;
       border-radius: 10px;
       font-family: 'Cairo', sans-serif;
-      font-size: 16px;
+      font-size: 15px;
       font-weight: 700;
       cursor: pointer;
     }
@@ -490,26 +660,27 @@
     /* الفوتر */
     footer {
       text-align: center;
-      padding: 28px 16px 10px;
+      padding: 28px 16px 12px;
       color: var(--text-muted);
       font-size: 13px;
       margin-top: 30px;
-      border-top: 1px solid var(--border-subtle);
+      border-top: 1px solid var(--border-soft);
+      background: #FFFFFF;
     }
 
     .social-links {
       display: flex;
       justify-content: center;
-      gap: 16px;
+      gap: 14px;
       margin-top: 12px;
     }
 
     .social-links a {
-      color: var(--gold);
+      color: var(--primary);
       text-decoration: none;
       font-weight: 700;
-      border: 1px solid var(--border-subtle);
-      padding: 6px 14px;
+      border: 1px solid var(--border-soft);
+      padding: 6px 16px;
       border-radius: 20px;
       font-size: 13px;
     }
@@ -535,21 +706,17 @@
 
   <!-- الهيدر -->
   <header>
-    <div class="header-actions">
-      <button class="icon-btn" onclick="openCart()" aria-label="السلة">
-        🛍️
-        <span class="cart-badge" id="cart-count">0</span>
-      </button>
-    </div>
-    <a href="#" class="logo">L🍒za store</a>
-    <div class="header-actions">
-      <a href="#products-section" class="icon-btn" style="text-decoration:none; font-size:18px;" aria-label="تصفح">☰</a>
-    </div>
+    <button class="icon-btn" onclick="openCart()" aria-label="السلة">
+      🛍️
+      <span class="cart-badge" id="cart-count">0</span>
+    </button>
+    <a href="#" class="logo">L🍒za Store</a>
+    <button class="icon-btn" onclick="openMenu()" aria-label="القائمة">☰</button>
   </header>
 
-  <!-- صورة الواجهة الرئيسية (Hero) بطول شاشة الموبايل -->
+  <!-- صورة الواجهة الرئيسية (Hero) -->
   <section class="hero-section" onclick="document.getElementById('products-section').scrollIntoView({behavior:'smooth'})">
-    <img src="hero.jpg" alt="L🍒za store - كل اللي تحتاجه أي بنت" />
+    <img src="hero.jpg" alt="L🍒za Store" />
   </section>
 
   <!-- قسم الأقسام والمنتجات -->
@@ -600,145 +767,27 @@
   <!-- شبكة المنتجات -->
   <div class="products-grid" id="products-grid"></div>
 
-  <!-- زر الواتساب الدائري -->
-  <a class="whatsapp-float" href="https://wa.me/201068237074" target="_blank" aria-label="واتساب">
+  <!-- زرار تواصل معنا العائم (واتساب) -->
+  <a class="whatsapp-float" href="https://wa.me/201068237074" target="_blank">
     <svg viewBox="0 0 32 32">
       <path d="M16.004 3C8.82 3 3 8.82 3 16.004c0 2.29.598 4.525 1.734 6.494L3 29l6.68-1.752a12.94 12.94 0 0 0 6.324 1.656h.005C23.188 28.904 29 23.084 29 15.9 29 8.716 23.188 3 16.004 3zm7.614 18.397c-.32.9-1.87 1.72-2.59 1.82-.67.1-1.52.14-2.45-.15-.57-.18-1.3-.42-2.24-.83-3.94-1.7-6.51-5.67-6.71-5.93-.2-.26-1.6-2.13-1.6-4.06 0-1.93 1.01-2.88 1.37-3.27.36-.39.78-.49 1.04-.49.26 0 .52 0 .75.01.24.01.56-.09.88.67.32.76 1.1 2.68 1.2 2.88.1.2.16.43.03.69-.13.26-.2.43-.39.66-.2.23-.41.52-.59.7-.2.2-.4.41-.17.8.23.39 1.02 1.68 2.19 2.72 1.5 1.34 2.77 1.75 3.16 1.95.39.2.62.17.85-.1.23-.26.98-1.14 1.24-1.53.26-.39.52-.33.88-.2.36.13 2.28 1.07 2.67 1.27.39.2.65.29.75.46.1.17.1.97-.22 1.87z"/>
     </svg>
+    <span>تواصل معنا</span>
   </a>
 
-  <!-- نافذة السلة -->
-  <div class="cart-modal" id="cart-modal">
-    <div class="cart-content">
-      <div class="cart-header">
-        <h3>سلة التسوق</h3>
-        <button class="close-cart" onclick="closeCart()">×</button>
-      </div>
-      <div class="cart-items" id="cart-items"></div>
-      <div class="cart-summary">
-        <div>المجموع الفرعي: <span id="subtotal">0</span> ج</div>
-        <div>الشحن (داخل الجيزة): <span id="shipping-display">70 ج</span></div>
-        <div class="free-ship-note" id="free-ship-note"></div>
-        <div class="cart-total">الإجمالي: <span id="total">0</span> ج</div>
-      </div>
-      <button class="checkout-btn" onclick="sendOrderWhatsApp()">تأكيد الطلب عبر واتساب</button>
+  <!-- الخلفية الشفافة للـ Drawers -->
+  <div class="drawer-overlay" id="drawer-overlay" onclick="closeAllDrawers()"></div>
+
+  <!-- القائمة الجانبية (Menu Drawer) -->
+  <aside class="menu-drawer" id="menu-drawer">
+    <div class="menu-search">
+      <span>🔍</span>
+      <input type="text" id="search-input" placeholder="Search for products..." oninput="searchProducts(this.value)" />
     </div>
-  </div>
-
-  <!-- الفوتر -->
-  <footer>
-    <div>© 2026 L🍒za store - جميع الحقوق محفوظة</div>
-    <div class="social-links">
-      <a href="#" target="_blank">إنستجرام</a>
-      <a href="#" target="_blank">فيسبوك</a>
+    <div class="menu-tabs">
+      <button class="menu-tab active" onclick="switchMenuTab('cats', this)">الأقسام</button>
+      <button class="menu-tab" onclick="switchMenuTab('links', this)">القائمة</button>
     </div>
-  </footer>
-
-  <script>
-    const WHATSAPP_NUMBER = "201068237074";
-    const SHIPPING_COST = 70;
-    const FREE_SHIPPING_THRESHOLD = 999;
-
-    // قائمة المنتجات - تقدري تضيفي منتجاتك هنا أو تبعتيلي الصور والأسعار أضيفهالك
-    const products = [
-      {
-        id: 1,
-        name: "دبدوب الورد الأحمر الفاخر",
-        price: 350,
-        category: "Gift Boxes",
-        image: "1.jpg"
-      },
-      {
-        id: 2,
-        name: "بوكس الكتاب بالوردة الحمراء",
-        price: 250,
-        category: "Gift Boxes",
-        image: "2.jpg"
-      },
-      {
-        id: 3,
-        name: "حلق ستانلس ستيل أنيق",
-        price: 40,
-        category: "Accessories",
-        subCategory: "حلقان",
-        image: "3.jpg"
-      },
-      {
-        id: 4,
-        name: "سلسلة شوكر 4 أدوار",
-        price: 110,
-        category: "Accessories",
-        subCategory: "سلاسل",
-        image: "4.jpg"
-      }
-    ];
-
-    let cart = [];
-
-    function renderProductsList(list) {
-      const grid = document.getElementById("products-grid");
-      grid.innerHTML = "";
-      grid.style.display = "grid";
-
-      if (list.length === 0) {
-        grid.innerHTML = "<div class='empty-msg'>قريباً سيتم إضافة منتجات في هذا القسم ✨</div>";
-        return;
-      }
-
-      list.forEach(product => {
-        const card = document.createElement("div");
-        card.className = "product-card";
-        card.innerHTML = `
-          <img class="product-img" src="${product.image}" alt="${product.name}" onerror="this.src='hero.jpg'" />
-          <div class="product-info">
-            <div>
-              <div class="product-name">${product.name}</div>
-              <div class="product-price">${product.price} ج</div>
-            </div>
-            <button class="add-btn" onclick="addToCart(${product.id})">أضيفي للسلة</button>
-          </div>
-        `;
-        grid.appendChild(card);
-      });
-    }
-
-    function showAccessorySubcats() {
-      document.getElementById("subcategories-grid").style.display = "grid";
-      document.getElementById("products-grid").style.display = "none";
-      document.getElementById("back-subcat-wrap").style.display = "none";
-    }
-
-    function openSubcategory(subCatName) {
-      document.getElementById("subcategories-grid").style.display = "none";
-      document.getElementById("back-subcat-wrap").style.display = "block";
-      const filtered = products.filter(p => p.category === "Accessories" && p.subCategory === subCatName);
-      renderProductsList(filtered);
-    }
-
-    function filterProducts(category, btn) {
-      document.querySelectorAll(".cat-btn").forEach(b => b.classList.remove("active"));
-      btn.classList.add("active");
-
-      if (category === "Accessories") {
-        showAccessorySubcats();
-      } else {
-        document.getElementById("subcategories-grid").style.display = "none";
-        document.getElementById("back-subcat-wrap").style.display = "none";
-        const filtered = category === "All" ? products : products.filter(p => p.category === category);
-        renderProductsList(filtered);
-      }
-    }
-
-    function addToCart(id) {
-      const item = products.find(p => p.id === id);
-      cart.push(item);
-      updateCartUI();
-    }
-
-    function removeFromCart(index) {
-      cart.splice(index, 1);
-      updateCartUI();
-    }
-
-    function updateCartUI() {
-      document.g
+    <div class="menu-list" id="menu-cats-list">
+      <button class="menu-item" onclick="selectFromMenu('Gift Boxes')">بوكسات هدايا</button>
+      <button class="menu-item" onclick="selectSubFromMenu('خواتم')">خواتم</butt
